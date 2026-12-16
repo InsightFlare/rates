@@ -28,7 +28,7 @@ Requires Node.js 22+; no dependencies.
 
 The default backfill begins 2024-03-06 (coverage is verified per date, not assumed). Use npm run sync -- --from YYYY-MM-DD --to YYYY-MM-DD for a bounded range. Existing files are skipped unless --refresh is passed. The updater uses the upstream CDN and its documented Cloudflare fallback, validates the returned date and USD base, and never silently fills gaps. Validated data is committed by the scheduled GitHub Actions workflow; gaps are reported and retried.
 
-Deploy public/ as Cloudflare Pages or Workers Static Assets (wrangler deploy with the supplied configuration). Proposed production hostname: rates.insightflare.net. GitHub repository mirrors can serve the same public/v1 files. Deployment and custom hostname require separate Cloudflare configuration.
+The official static API is hosted at [rates.insightflare.net](https://rates.insightflare.net/). Production is connected to Cloudflare Workers Builds on main with npm test && npm run check and npx wrangler deploy; preview builds are disabled. GitHub Actions commits validated datasets to main for deployment. For an independent mirror, deploy public/ as static assets with your own Worker name and hostname (adjust wrangler.jsonc first). GitHub repository mirrors can also serve the same public/v1 files.
 
 ## Source and licensing
 
