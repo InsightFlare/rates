@@ -17,6 +17,9 @@ The USD base is always 1. All rates are units of the quoted currency per USD. Cr
 
 Daily records contain schema, date, base, source and rates. Monthly and annual records contain schema, period, base, source and days. Missing dates and codes are not fabricated; consumers may explicitly use the last observed day according to their reporting policy. The manifest revision is a SHA-256 of the ordered daily records. History may be revised; record the revision when reproducibility is required. Dates use UTC. This dataset is for analytics, not financial settlement or live market pricing.
 
+## Revenue-optimized subset
+The /v1/revenue/monthly/YYYY-MM.json, /v1/revenue/yearly/YYYY.json, /v1/revenue/latest.json and /v1/revenue/currencies.json endpoints use the same USD base and schema as the full dataset. They retain only the pinned InsightFlare revenue currency allowlist (derived from release candidate 63480054). This is a consumer-specific subset, not a promise that every supported currency has an upstream observation. Full endpoints remain unchanged. Missing dates are not filled; consumers may apply an explicit bounded previous-observation fallback.
+
 ## Build and maintenance
 
 Requires Node.js 22+; no dependencies.
@@ -26,7 +29,7 @@ Requires Node.js 22+; no dependencies.
     npm run build
     npm run check
 
-The default backfill begins 2024-03-06 (coverage is verified per date, not assumed). Use npm run sync -- --from YYYY-MM-DD --to YYYY-MM-DD for a bounded range. Existing files are skipped unless --refresh is passed. The updater uses the upstream CDN and its documented Cloudflare fallback, validates the returned date and USD base, and never silently fills gaps. Validated data is committed by the scheduled GitHub Actions workflow; gaps are reported and retried.
+The default backfill begins 2024-03-06 (coverage is verified per date, not assumed). Use npm run sync -- --from YYYY-MM-DD --to YYYY-MM-DD for a bounded range. Existing files are skipped unless --refresh is passed. The updater uses the upstream CDN and its documented Cloudflare fallback, validates the returned date and USD base, and never silently fills gaps. Validated data is committed by the scheduled GitHub Actions workflow; gaps are reported and retried. Two verified historical gaps (2025-12-10 and 2026-12-03) are warnings only when both mirrors return HTTP 404. Other errors and upstream latest data more than two UTC days old fail the update.
 
 The official static API is hosted at [rates.insightflare.net](https://rates.insightflare.net/). Production is connected to Cloudflare Workers Builds on main with npm test && npm run check and npx wrangler deploy; preview builds are disabled. GitHub Actions commits validated datasets to main for deployment. For an independent mirror, deploy public/ as static assets with your own Worker name and hostname (adjust wrangler.jsonc first). GitHub repository mirrors can also serve the same public/v1 files.
 

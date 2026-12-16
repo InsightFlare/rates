@@ -49,5 +49,5 @@ jobs:
       - name: Report upstream gaps
         if: steps.sync.outcome == 'failure'
         run: |
-          echo 'Some upstream dates could not be fetched; validated data was retained. Missing dates will be retried.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Unexpected upstream errors or stale latest data were detected; validated data was retained. Missing dates will be retried.' >> "$GITHUB_STEP_SUMMARY"
           exit 1
