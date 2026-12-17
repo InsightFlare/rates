@@ -1,1 +1,1 @@
-{"schema":1,"base":"USD","source":"fawazahmed0/exchange-api","revision":"d44afa6a703b642b5da9377aa2aa7ba04bd10732039159f04e35337d2ceae2b8","requestedStart":"2024-03-06","firstDate":"2024-03-06","lastDate":"2026-12-16","days":1014,"missingDates":["2025-12-10","2026-12-03"]}
+{"schema":1,"base":"USD","source":"fawazahmed0/exchange-api","revision":"ae9ebb3f3ed825b80a908742dcc0e163b5b0e097bb2aec11856e786899d4ca3e","requestedStart":"2024-03-06","firstDate":"2024-03-06","lastDate":"2026-12-17","days":1015,"missingDates":["2025-12-10","2026-12-03"]}
