@@ -71,6 +71,10 @@ export async function writeJson(path, data, check=false) {
     await writeFile(url,value);
   }
 }
+// One currency over all observed days. A day without an observation is left out.
+export function currencyHistory(records,code) {
+  return {schema:1,base:'USD',source:SOURCE,currency:code,rates:Object.fromEntries(records.filter(r=>code in r.rates).map(r=>[r.date,r.rates[code]]))};
+}
 export function group(records,prefix) {
   const result={};
   for(const r of records) (result[r.date.slice(0,prefix)]??={})[r.date]=r.rates;

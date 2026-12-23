@@ -20,6 +20,8 @@ Daily records contain schema, date, base, source and rates. Monthly and annual r
 ## Revenue-optimized subset
 The /v1/revenue/monthly/YYYY-MM.json, /v1/revenue/yearly/YYYY.json, /v1/revenue/latest.json and /v1/revenue/currencies.json endpoints use the same USD base and schema as the full dataset. They retain only the pinned InsightFlare revenue currency allowlist (derived from release candidate 63480054). This is a consumer-specific subset, not a promise that every supported currency has an upstream observation. Full endpoints remain unchanged. Missing dates are not filled; consumers may apply an explicit bounded previous-observation fallback.
 
+/v1/revenue/history/CODE.json holds all observed days of one currency from the same allowlist: rates[date] is the number of units per USD. Converting A to B needs only the files of A and B. Every allowlisted code has a file; rates is empty when the code was never observed.
+
 ## Build and maintenance
 
 Requires Node.js 22+; no dependencies.
